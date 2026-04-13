@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contador</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      width: 300px;
+    }
+
+    h2 {
+      margin: 0;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: 70px;
+      margin: 20px 0;
+      transition: 0.3s;
+    }
+
+    .botoes {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+      color: white;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .mais { background: #22c55e; }
+    .menos { background: #ef4444; }
+    .reset { background: #3b82f6; }
+    .mais10 { background: #a855f7; }
+    .menos10 { background: #f97316; }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Contador</h2>
+    <h1 id="contador">0</h1>
+
+    <div class="botoes">
+      <button class="menos" onclick="diminuir()">-1</button>
+      <button class="mais" onclick="aumentar()">+1</button>
+      <button class="menos10" onclick="diminuir10()">-10</button>
+      <button class="mais10" onclick="aumentar10()">+10</button>
+      <button class="reset" onclick="resetar()">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    let numero = 0;
+
+    function atualizarTela() {
+      const elemento = document.getElementById("contador");
+      elemento.innerText = numero;
+
+      if (numero > 0) {
+        elemento.style.color = "#22c55e";
+      } else if (numero < 0) {
+        elemento.style.color = "#ef4444";
+      } else {
+        elemento.style.color = "white";
+      }
+    }
+
+    function aumentar() {
+      numero++;
+      atualizarTela();
+    }
+
+    function diminuir() {
+      numero--;
+      atualizarTela();
+    }
+
+    function aumentar10() {
+      numero += 10;
+      atualizarTela();
+    }
+
+    function diminuir10() {
+      numero -= 10;
+      atualizarTela();
+    }
+
+    function resetar() {
+      numero = 0;
+      atualizarTela();
+    }
+  </script>
+
+</body>
+</html>
